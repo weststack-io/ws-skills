@@ -1,0 +1,32 @@
+name: Validate
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+permissions:
+  contents: read
+
+jobs:
+  validate:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+
+      - name: Validate skills and packaging
+        run: node scripts/validate-skills.mjs --strict
+
+      - name: Install Claude Code CLI
+        run: npm install -g @anthropic-ai/claude-code
+
+      # Offline manifest and frontmatter checks; no API key needed.
+      - name: Validate marketplace and plugin manifests
+        run: claude plugin validate . --strict
+
+      - name: Validate skill frontmatter
+        run: claude plugin validate ./skills --strict

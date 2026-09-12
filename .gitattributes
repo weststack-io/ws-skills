@@ -1,0 +1,7 @@
+# Normalise line endings: everything text is LF in the repo and the working tree.
+* text=auto eol=lf
+
+# Binary assets (future docs images)
+*.png binary
+*.jpg binary
+*.gif binary
