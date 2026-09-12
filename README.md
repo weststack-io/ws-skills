@@ -3,8 +3,8 @@
 Weststack's agent skills for Claude Code, Codex, Cursor and any other agent that reads `SKILL.md`.
 
 [![License: MIT](https://img.shields.io/badge/License-MIT-blue.svg)](LICENSE)
-[![Validate](https://github.com/weststack/ws-skills/actions/workflows/validate.yml/badge.svg)](https://github.com/weststack/ws-skills/actions/workflows/validate.yml)
-[![skills.sh](https://skills.sh/b/weststack/ws-skills)](https://skills.sh/weststack/ws-skills)
+[![Validate](https://github.com/weststack-io/ws-skills/actions/workflows/validate.yml/badge.svg)](https://github.com/weststack-io/ws-skills/actions/workflows/validate.yml)
+[![skills.sh](https://skills.sh/b/weststack-io/ws-skills)](https://skills.sh/weststack-io/ws-skills)
 
 A skill is a small, self-contained folder of instructions, plus any templates or scripts it needs, that an
 agent loads when a task matches. Everything here is plain Markdown you can read, copy and adapt. MIT licensed.
@@ -34,14 +34,14 @@ Pick one route. Installing the plugin *and* copying the files gives you every sk
 Inside a Claude Code session:
 
 ```
-/plugin marketplace add weststack/ws-skills
+/plugin marketplace add weststack-io/ws-skills
 /plugin install ws-skills@weststack
 ```
 
 Or from a terminal:
 
 ```bash
-claude plugin marketplace add weststack/ws-skills
+claude plugin marketplace add weststack-io/ws-skills
 claude plugin install ws-skills@weststack
 ```
 
@@ -62,17 +62,17 @@ Uninstall with `claude plugin uninstall ws-skills@weststack`.
 <summary><strong>Any agent via skills.sh (Claude Code, Codex, Cursor, Cline, OpenCode, ...)</strong></summary>
 
 ```bash
-npx skills@latest add weststack/ws-skills
+npx skills@latest add weststack-io/ws-skills
 ```
 
 The installer asks which skills to install and which agents to target. Useful variants:
 
 ```bash
 # Just one skill
-npx skills@latest add weststack/ws-skills --skill spec-workflow
+npx skills@latest add weststack-io/ws-skills --skill spec-workflow
 
 # Global install for Claude Code, no prompts
-npx skills@latest add weststack/ws-skills --skill spec-workflow -a claude-code -g -y
+npx skills@latest add weststack-io/ws-skills --skill spec-workflow -a claude-code -g -y
 
 # Refresh installed skills later
 npx skills@latest update
@@ -89,12 +89,12 @@ Clone the repo and copy a skill folder into the directory your agent scans. Copy
 `SKILL.md` loads `templates/` relative to itself.
 
 ```bash
-git clone https://github.com/weststack/ws-skills
+git clone https://github.com/weststack-io/ws-skills
 cp -r ws-skills/skills/spec-workflow ~/.claude/skills/        # Claude Code, user level
 ```
 
 ```powershell
-git clone https://github.com/weststack/ws-skills
+git clone https://github.com/weststack-io/ws-skills
 Copy-Item -Recurse ws-skills\skills\spec-workflow "$HOME\.claude\skills\"
 ```
 
