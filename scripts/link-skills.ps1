@@ -152,7 +152,7 @@ if (-not $Unlink) {
   foreach ($base in $bases) {
     Get-ChildItem -Path $base -Force |
       Where-Object { $_.Attributes -band [IO.FileAttributes]::ReparsePoint } |
-      Select-Object Name, LinkType, @{ n = 'Target'; e = { Get-LinkTarget $_ } } |
+      Select-Object Name, LinkType, Target |
       Format-Table -AutoSize | Out-String -Width 200 | Write-Host
   }
 }
