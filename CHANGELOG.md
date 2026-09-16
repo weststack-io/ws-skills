@@ -24,6 +24,13 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 - `spec-workflow`: `templates/specs-README.md` and `templates/feature_list.json` removed (five templates
   remain).
 
+### Added
+
+- `spec-workflow`: `migrate` operation. Brings a repo scaffolded by 0.1.0 to the current layout: folds
+  `specs/README.md` into `CLAUDE.md` and `PROGRESS.md`, turns each `feature_list.json` into the acceptance
+  list in its plan's §6, removes both files, fixes pointers, and stops for review before committing.
+  Shipped phases get a dated migration note, never a rewrite.
+
 ## [0.1.0] - 2026-09-12
 
 ### Added

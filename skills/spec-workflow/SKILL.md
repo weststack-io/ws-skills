@@ -1,6 +1,6 @@
 ---
 name: spec-workflow
-description: Set up or extend a spec-driven phase workflow in a repo - specs/NN-<name>/ folders (plan.md with an acceptance list, tasks.md), a root PROGRESS.md log, and a contract-style CLAUDE.md. Use when the user wants to initialize the spec workflow in a project, add a new spec phase, or generate tasks.md from a completed plan.md.
+description: Set up or extend a spec-driven phase workflow in a repo - specs/NN-<name>/ folders (plan.md with an acceptance list, tasks.md), a root PROGRESS.md log, and a contract-style CLAUDE.md. Use when the user wants to initialize the spec workflow in a project, add a new spec phase, generate tasks.md from a completed plan.md, or migrate a repo scaffolded by an older version of this skill (specs/README.md, feature_list.json) to the current layout.
 ---
 
 # spec-workflow
@@ -77,6 +77,39 @@ Write the result into the phase's `tasks.md` (status header + Rules + Execution
 protocol + Assumptions + the `### T<n>` entries with **Files / Done when / Verify**,
 per the template's shipped-phase example structure). **Stop for operator review before
 implementing anything.**
+
+## Operation 4 — migrate (repo scaffolded by an older version of this skill)
+
+Older layouts had `specs/README.md` and a `feature_list.json` per phase. Their content
+moves; nothing is re-proven. Shipped phases are records: add a dated migration note,
+never rewrite them or invent proof output.
+
+1. Read the current templates first, then the repo's `CLAUDE.md`, `PROGRESS.md`,
+   `specs/README.md` and every `specs/NN-*/`.
+2. `specs/README.md`: move any standing rule not already in `CLAUDE.md` into the
+   matching section, then `git rm` the file. Its phase index already lives in
+   `PROGRESS.md`.
+3. `PROGRESS.md` header: replace the pointer to `specs/README.md` with the task-entry
+   and gate-entry templates from `templates/PROGRESS.md`. Keep every existing entry.
+4. `CLAUDE.md`: replace the `specs/` and `PROGRESS.md` Architecture lines and the
+   `feature_list.json` Definition-of-Done line with their counterparts in
+   `templates/CLAUDE-sections.md`. Every other existing rule survives.
+5. Each phase's `plan.md §6`: convert to the acceptance list. Each entry in the
+   phase's `feature_list.json` becomes one item — same id, `description` as the
+   statement, `steps` as the proof. Keep commands already in §6 as proofs or as the
+   gate line. For a shipped phase add one line under the heading:
+   `*(migrated from feature_list.json on YYYY-MM-DD; passes as recorded then: …)*`.
+6. Each generated `tasks.md`: point the progress-log line at the template in
+   `PROGRESS.md`'s header. For a phase still in progress, add execution-protocol step 6
+   (the gate) and the acceptance ids each open task proves. Leave shipped phases' task
+   lists alone.
+7. `git rm` every `feature_list.json`. Fix the repo README pointer if it names
+   `specs/README.md`.
+8. Sweep and show the diff; stop for operator review before committing:
+   `grep -rn "specs/README\|feature_list\|passes:" --include=*.md --include=*.json .`
+   must return nothing except deliberate migration notes.
+
+One commit per repo; no phase or PROGRESS entry of its own, since no behaviour changed.
 
 ## Rules that bind every operation
 
