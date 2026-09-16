@@ -10,29 +10,27 @@ Work is organised into numbered **phases**. Each phase is a folder `specs/NN-<ke
 
 | File | Role |
 |---|---|
-| `plan.md` | The governing spec for the phase: context, binding decisions, design, what does not change, sequencing, verification, risks. |
-| `tasks.md` | The execution breakdown, generated from `plan.md`: dependency-ordered tasks, each with the files it touches, done-when criteria and the exact verify command. |
-| `feature_list.json` | Structured tracker of what the phase delivers. Every feature starts at `passes: false`. |
+| `plan.md` | The governing spec for the phase: context, binding decisions, design, what does not change, sequencing, risks, and in section 6 the acceptance list: one capability statement per item, with a stable id and a runnable proof. |
+| `tasks.md` | The execution breakdown, generated from `plan.md`: dependency-ordered tasks, each with the files it touches, done-when criteria (citing the acceptance ids it proves) and the exact verify command. The last task is the gate. |
 
-Two files sit at the repo root:
-
-- `specs/README.md` is the layout contract: naming, the status header every doc starts with, the
-  `feature_list.json` schema and the per-task progress entry template.
-- `PROGRESS.md` is the single ordered log for the whole project: one `## Phase NN` section per phase, one
-  entry per task.
+One file sits at the repo root: `PROGRESS.md`, the single ordered log for the whole project. Its index
+table is the one list of phases, its header carries the per-task entry template, and it has one
+`## Phase NN` section per phase with one entry per task and one gate entry that shows the proof output for
+every acceptance item.
 
 `CLAUDE.md` binds everything. The skill adds a contract-style set of sections (Purpose, Stack and
 Constraints, Architecture, Conventions, Testing, Definition of Done, Working Agreement) by merging them into
-whatever `CLAUDE.md` the repo already has.
+whatever `CLAUDE.md` the repo already has. The Architecture section is where the `specs/` layout, the
+status header rule and the plan-over-tasks precedence live. There is no separate `specs/README.md`; the
+rules have one home.
 
 The skill has three operations:
 
 1. **init**: first-time setup. Reads the repo (language, build and test commands, existing `CLAUDE.md` and
-   docs), creates `specs/README.md` and `PROGRESS.md`, creates the first phase, merges the `CLAUDE.md`
-   sections, and adds a pointer to the workflow in the repo README.
-2. **new-phase `<name>`**: creates the next numbered phase folder with `plan.md` (status `planned`),
-   `feature_list.json` (all `passes: false`) and a `tasks.md` stub, and registers the phase in
-   `PROGRESS.md` and `specs/README.md`.
+   docs), creates `PROGRESS.md`, creates the first phase, merges the `CLAUDE.md` sections, and adds a
+   pointer to the workflow in the repo README.
+2. **new-phase `<name>`**: creates the next numbered phase folder with `plan.md` (status `planned`, with
+   the acceptance list in section 6) and a `tasks.md` stub, and registers the phase in `PROGRESS.md`.
 3. **generate-tasks**: runs a fixed, review-gated prompt against a completed `plan.md` and writes the result
    into `tasks.md`. It stops for your review before anything is implemented.
 
@@ -64,9 +62,11 @@ bug.
 **Can I skip sections of `plan.md`?**
 Sections that genuinely do not apply may be dropped, but Context, Design and Verification never are.
 
-**Why does every feature start at `passes: false`?**
-`passes: true` means verified in the current turn with output shown. Evidence, not memory. The same rule
-applies to claiming any task done.
+**How is a phase declared done?**
+The last task in `tasks.md` is the gate. It runs the proof for every acceptance item in the plan's section
+6, records each id with its real output in a gate entry in `PROGRESS.md`, and only then flips the plan's
+status header to `shipped`. Evidence, not memory. The same rule applies to claiming any task done. There is
+no separate feature tracker to keep in sync: the plan defines the list, the log proves it.
 
 **Why is task generation a separate step?**
 So you can review the breakdown before the agent implements anything. The generated list ends with the
@@ -85,11 +85,12 @@ regenerates the formats from memory, and it never leaves a placeholder in a writ
 
 After **init**:
 
-- `specs/README.md` and a root `PROGRESS.md` exist.
-- `specs/01-<name>/` contains `plan.md`, `feature_list.json` and `tasks.md`.
+- A root `PROGRESS.md` exists with the phase index table and the entry template in its header.
+- `specs/01-<name>/` contains `plan.md` and `tasks.md`.
 - Each of those docs starts with the status header line
   (`> **Type:** ... · **Phase:** ... · **Milestones:** ... · **Status:** planned`).
-- `feature_list.json` parses, `total_features` equals the number of features, and every `passes` is `false`.
+- Section 6 of `plan.md` lists acceptance items with ids `P01-001`, `P01-002` and so on, each with a proof
+  command.
 - `CLAUDE.md` now has the contract sections and still contains every rule it had before.
 - No written file contains a leftover `{{PLACEHOLDER}}`.
 

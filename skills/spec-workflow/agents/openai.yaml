@@ -1,3 +1,3 @@
 interface:
   display_name: "Spec Workflow"
-  short_description: "Scaffold and run a spec-driven phase workflow: specs/NN-<name>/ (plan, tasks, feature_list), a PROGRESS.md log and a CLAUDE.md contract."
+  short_description: "Scaffold and run a spec-driven phase workflow: specs/NN-<name>/ (plan with acceptance list, tasks), a PROGRESS.md log and a CLAUDE.md contract."

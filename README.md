@@ -17,7 +17,7 @@ Skills split on one axis: who can invoke them. **User-invoked** skills run only 
 ### Model-invoked
 
 - **[spec-workflow](skills/spec-workflow/SKILL.md)**: set up or extend a spec-driven phase workflow in a
-  repo: numbered `specs/NN-<name>/` folders (`plan.md`, `tasks.md`, `feature_list.json`), a root
+  repo: numbered `specs/NN-<name>/` folders (`plan.md` with an acceptance list, `tasks.md`), a root
   `PROGRESS.md` log, and a contract-style `CLAUDE.md`. [Docs](docs/spec-workflow.md).
 
 ### User-invoked
@@ -109,8 +109,8 @@ The skill is model-invoked, so describe what you want and the agent picks it up.
 also type `/spec-workflow`. In a new project the operations run in this order:
 
 1. **init** (once per repo). Say: "Set up the spec workflow in this repo; the first phase is `<name>`."
-   The skill reads the repo first, then creates `specs/README.md`, a root `PROGRESS.md`, and
-   `specs/01-<name>/` with `plan.md`, `feature_list.json` and a `tasks.md` stub. It adds the contract
+   The skill reads the repo first, then creates a root `PROGRESS.md` and `specs/01-<name>/` with
+   `plan.md` and a `tasks.md` stub. It adds the contract
    sections to `CLAUDE.md` and a pointer to the workflow in your README.
 2. **Fill in `plan.md`.** Context, Design and Verification are mandatory. The other sections can be
    dropped when they genuinely do not apply.
