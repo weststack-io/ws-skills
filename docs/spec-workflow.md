@@ -33,6 +33,10 @@ The skill has three operations:
    the acceptance list in section 6) and a `tasks.md` stub, and registers the phase in `PROGRESS.md`.
 3. **generate-tasks**: runs a fixed, review-gated prompt against a completed `plan.md` and writes the result
    into `tasks.md`. It stops for your review before anything is implemented.
+4. **migrate**: brings a repo scaffolded by an older version of the skill (one with `specs/README.md` and
+   `feature_list.json` files) to the current layout. Rules move to `CLAUDE.md` and `PROGRESS.md`, each
+   feature list becomes the acceptance list in its plan's section 6, and the old files are removed. Shipped
+   phases get a dated migration note instead of a rewrite. It shows the diff and stops before committing.
 
 All output is produced from the templates in `skills/spec-workflow/templates/`, so every repo that uses the
 skill gets the same shapes.
@@ -77,6 +81,13 @@ One task at a time. One atomic commit per task, named `T<n>: <summary>`. At most
 tests excluded. Tests ship with the task they cover. The task's `PROGRESS.md` entry is appended before the
 commit so it ships in the same commit.
 
+**I set this up with an older version. What changes?**
+Say "migrate this repo to the current spec-workflow layout". The skill folds `specs/README.md` into
+`CLAUDE.md` and `PROGRESS.md`, turns each `feature_list.json` into the acceptance list in that phase's plan
+(same ids, description as statement, steps as proof), removes both old files, and fixes the pointers. It
+never re-proves anything: a shipped phase gets a one-line note recording what `passes` said at migration
+time. Review the diff, then commit it as one packaging change.
+
 **Where do the templates live?**
 In `templates/` next to `SKILL.md`. The skill copies them and fills the `{{PLACEHOLDERS}}`. It never
 regenerates the formats from memory, and it never leaves a placeholder in a written file.
@@ -93,6 +104,14 @@ After **init**:
   command.
 - `CLAUDE.md` now has the contract sections and still contains every rule it had before.
 - No written file contains a leftover `{{PLACEHOLDER}}`.
+
+After **migrate**:
+
+- No `specs/README.md` and no `feature_list.json` remain, and a grep for either name finds only deliberate
+  migration notes.
+- Every phase's `plan.md` section 6 lists its former features as acceptance items with the same ids.
+- `PROGRESS.md` still has every entry it had, plus the two templates in its header.
+- `CLAUDE.md` still has every rule it had.
 
 After **generate-tasks**:
 

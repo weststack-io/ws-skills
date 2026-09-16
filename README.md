@@ -120,6 +120,10 @@ also type `/spec-workflow`. In a new project the operations run in this order:
 4. **new-phase** for every later phase. Say: "Add a new spec phase called `<name>`." Then repeat steps 2
    and 3.
 
+Set up with an older version of the skill? Say: "Migrate this repo to the current spec-workflow layout."
+The **migrate** operation moves the old `specs/README.md` and `feature_list.json` content to where it now
+lives and stops for your review before committing.
+
 **`CLAUDE.md` is merged, never overwritten.** `init` folds the sections from
 `templates/CLAUDE-sections.md` into whatever `CLAUDE.md` already exists. Every existing rule, guardrail and
 gotcha is kept, placed under the matching section or left as its own section.
