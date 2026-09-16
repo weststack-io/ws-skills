@@ -19,9 +19,12 @@ directly after Purpose, so it cannot be missed.}}
 ## Architecture
 
 - {{path}} — {{one-line role}}
-- `specs/` — phase specs; layout contract in `specs/README.md`; precedence within a
-  phase: `spec.md` > `plan.md` > `tasks.md`; this file binds all of them
-- `PROGRESS.md` — per-task progress log (entry template in `specs/README.md`)
+- `specs/NN-<name>/` — one folder per phase, numbered in order. Fixed file names:
+  `plan.md` (the governing spec; §6 is the acceptance list with stable `P<NN>-<NNN>`
+  ids) and `tasks.md` (the execution breakdown, generated from the plan). Precedence
+  within a phase: `plan.md` > `tasks.md`; this file binds both. Every spec doc starts with the status header
+  `> **Type:** … · **Phase:** … · **Milestones:** … · **Status:** …`, updated at each gate
+- `PROGRESS.md` — the phase index and per-task progress log (entry template in its header)
 
 ## Conventions
 
@@ -39,7 +42,8 @@ directly after Purpose, so it cannot be missed.}}
 ## Definition of Done (per phase)
 
 - {{The phase's objective gates — build green, end-to-end path proven}}
-- `feature_list.json` `passes` values reflect verified reality only
+- Every acceptance item in `plan.md §6` has its proof output in the phase's gate entry
+  in `PROGRESS.md`; the plan's status header says `shipped` only after that
 - Each task's `PROGRESS.md` entry ships in the same commit as the task
 
 ## Working Agreement (for the agent)

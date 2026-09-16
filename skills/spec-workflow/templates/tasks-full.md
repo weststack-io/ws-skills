@@ -19,11 +19,14 @@ dependency-ordered; the phase ends with the Definition of Done satisfied.
 3. Run the task's Verify command in the same turn as the claim.
 4. Append the task's PROGRESS.md entry before committing so it ships in the commit.
 5. Commit message `T<n>: <summary>`; the gate commit is `{{M#}}: <summary>`.
+6. The last task is the gate: run every acceptance proof from `plan.md §6`, record each
+   id with its real output in the phase's gate entry in PROGRESS.md, and flip the status
+   headers of `plan.md` and this file to `shipped <date>`.
 
 ## Progress log
 
 Entries go to root `PROGRESS.md` under `## Phase {{NN}} — {{Phase Name}} ({{M#}})`
-using the `### T<n> — <title> (YYYY-MM-DD)` template from `../README.md`.
+using the `### T<n> — <title> (YYYY-MM-DD)` template in that file's header.
 
 ## Assumptions
 
@@ -34,7 +37,8 @@ using the `### T<n> — <title> (YYYY-MM-DD)` template from `../README.md`.
 ### T1 — {{title}}
 
 - **Files:** {{files this task touches}}
-- **Done when:** {{acceptance criteria — what must be true, citing plan.md sections}}
+- **Done when:** {{acceptance criteria — what must be true, citing plan.md sections and
+  the `P{{NN}}-NNN` acceptance ids this task proves, or "none (enabling work)"}}
 - **Verify:** {{the exact command(s), runnable as written}}
 
 ### T2 — {{title}} _(depends: T1)_

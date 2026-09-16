@@ -7,6 +7,23 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 
 ## [Unreleased]
 
+### Changed
+
+- `spec-workflow`: `init` no longer creates `specs/README.md`. Its content was a restatement of
+  `CLAUDE.md`, `PROGRESS.md` and the skill itself, and its phase index duplicated the one in
+  `PROGRESS.md`. The `specs/` layout, status header rule and precedence now live only in the
+  `CLAUDE.md` Architecture section; the per-task entry template lives only in the `PROGRESS.md` header;
+  `PROGRESS.md`'s index table is the one list of phases. `new-phase` registers a phase in `PROGRESS.md`
+  only. Repos scaffolded by 0.1.0 can delete their `specs/README.md` and drop the references to it.
+- `spec-workflow`: `new-phase` no longer creates `feature_list.json`. Nothing consumed the file and no
+  operation ever updated it, so it stayed `passes: false` on shipped work. The acceptance list now lives
+  in `plan.md` §6 with stable `P<NN>-<NNN>` ids and a runnable proof per item; tasks cite the ids they
+  prove in Done-when; the last task of a phase is the gate, which records every proof's output in a gate
+  entry in `PROGRESS.md` before the plan's status header flips to `shipped`. Repos scaffolded by 0.1.0 can
+  move their feature statements into `plan.md` §6 and delete `feature_list.json`.
+- `spec-workflow`: `templates/specs-README.md` and `templates/feature_list.json` removed (five templates
+  remain).
+
 ## [0.1.0] - 2026-09-12
 
 ### Added

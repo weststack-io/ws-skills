@@ -39,10 +39,19 @@ Open, to settle before/at {{stage}}:
 
 - {{Question — who answers it, what blocks on it.}}
 
-## 6. Verification
+## 6. Verification (acceptance list)
 
-{{The exact commands and checks that prove the phase done — nothing counts until the
-command runs in-turn with output shown. End with the milestone gate definition.}}
+The phase is done when every item below has been proven in-turn with output shown,
+recorded in the phase's gate entry in `PROGRESS.md`. Ids are stable: tasks cite them in
+their Done-when lines. Annotate here if an item is superseded; never delete one.
+
+- **P{{NN}}-001** — {{One sentence, past-tense capability statement.}}
+  Proof: `{{the exact command or check, runnable as written}}`
+- **P{{NN}}-002** — {{…}}
+  Proof: `{{…}}`
+
+Gate: {{the milestone gate definition — e.g. "all P{{NN}}-* proven, build green, tagged
+{{M#}}"}}.
 
 ## 7. Deviations and supersessions
 
