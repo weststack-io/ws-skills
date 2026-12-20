@@ -23,6 +23,10 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
   move their feature statements into `plan.md` §6 and delete `feature_list.json`.
 - `spec-workflow`: `templates/specs-README.md` and `templates/feature_list.json` removed (five templates
   remain).
+- `spec-workflow`: the skill now only authors documents. Every operation ends once its documents are
+  written (for `new-phase`, at the T1 scaffold commit), and `generate-tasks` ends the turn after reporting
+  the task list. Starting any task from a generated `tasks.md` needs a separate, explicit instruction in a
+  later message, even when a plan-mode plan listing those tasks was approved.
 
 ### Added
 

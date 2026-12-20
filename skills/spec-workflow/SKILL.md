@@ -11,6 +11,14 @@ governing `plan.md` (whose §6 is the phase's acceptance list) and a generated
 `tasks.md`; a root `PROGRESS.md` logs every task and the phase gate; `CLAUDE.md` is the
 contract that binds everything.
 
+**This skill authors documents. It never implements them.** Every operation below ends
+when its documents are written (and, for a new phase, the scaffold is committed as T1).
+Do not start any task from a generated `tasks.md` in the same turn or session — not
+even if a plan-mode plan listing those tasks was approved; plan approval covers the
+specs, not the build. Implementation begins only on a later, explicit instruction from
+the operator ("implement T2", "run the task list"). If the operator's request mixes
+"add a phase" with "build it", author first, report, stop, and let them say "go".
+
 Templates live in `templates/` next to this file. Copy them and fill the
 `{{PLACEHOLDERS}}` — do not regenerate formats from memory. Never leave a
 `{{PLACEHOLDER}}` in a written file.
@@ -75,8 +83,10 @@ Run this prompt against the phase (adapt file paths; keep the constraints verbat
 
 Write the result into the phase's `tasks.md` (status header + Rules + Execution
 protocol + Assumptions + the `### T<n>` entries with **Files / Done when / Verify**,
-per the template's shipped-phase example structure). **Stop for operator review before
-implementing anything.**
+per the template's shipped-phase example structure). **Then end the turn: report the
+task list and stop. Implementation is a separate, operator-initiated step — never a
+continuation of this operation, and never implied by approval of a plan that lists
+the tasks.**
 
 ## Operation 4 — migrate (repo scaffolded by an older version of this skill)
 
@@ -113,6 +123,9 @@ One commit per repo; no phase or PROGRESS entry of its own, since no behaviour c
 
 ## Rules that bind every operation
 
+- **Author only.** This skill's output is documents and the scaffold commit. Starting
+  any `T<n>` from a generated `tasks.md` requires a separate explicit instruction in a
+  later message; the scaffold commit (`T1: …`) is where an invocation ends.
 - Every spec doc starts with the status header block
   (`> **Type:** … · **Phase:** … · **Milestones:** … · **Status:** …`); Status is
   updated at each gate — stale headers on shipped work are bugs.
