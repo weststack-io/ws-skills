@@ -26,6 +26,10 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 - `spec-workflow`: `generate-tasks` names `templates/tasks-full.md` as the structure to follow, instead of
   an unnamed "shipped-phase example".
 - `scripts/validate-skills.mjs` accepts `disable-model-invocation`, so user-invoked skills pass validation.
+- Release ZIPs upload cleanly to claude.ai and the Claude desktop app: `scripts/package-skills.sh` drops
+  frontmatter keys those uploads reject (such as `argument-hint`) from the ZIP's copy of `SKILL.md`.
+- `scripts/validate-skills.mjs` fails on XML-style tags in a skill's name or description and on the
+  reserved words `anthropic` and `claude` in its name, matching Anthropic's skill spec.
 
 ## [0.2.1] - 2026-12-20
 

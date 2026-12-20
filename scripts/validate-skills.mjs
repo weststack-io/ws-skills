@@ -10,6 +10,7 @@
 // What it checks (see AGENTS.md for the rules behind each):
 //   - every skills/**/SKILL.md (up to two levels deep) has parseable frontmatter with a valid `name`
 //     equal to its folder, a `description` of 1..1024 chars, and no unexpected keys
+//   - no XML-style tags in name or description, and no reserved word (anthropic, claude) in name
 //   - SKILL.md is at most 500 lines and its body has no {{PLACEHOLDER}} outside code spans
 //     (spec-workflow mentions `{{PLACEHOLDERS}}` inside backticks, which is fine)
 //   - templates/* keep at least one {{ each (warning) and templates/*.json parse
@@ -120,6 +121,10 @@ function checkSkill(dir) {
   }
   if (!data.description || data.description.trim() === "") error(p, "frontmatter is missing `description`");
   else if (data.description.length > MAX_DESCRIPTION) error(p, `description is ${data.description.length} characters (max ${MAX_DESCRIPTION})`);
+  for (const field of ["name", "description"]) {
+    if (data[field] && /<[^>]*>/.test(data[field])) error(p, `${field} contains an XML-style tag (${data[field].match(/<[^>]*>/)[0]}); Anthropic's skill spec forbids XML tags in name and description`);
+  }
+  if (data.name && /anthropic|claude/.test(data.name)) error(p, `name "${data.name}" contains a reserved word (anthropic, claude)`);
   for (const key of Object.keys(data)) {
     if (ALLOWED_KEYS.has(key)) continue;
     if (key === "compatibility") warn(p, "`compatibility` is valid in the Agent Skills spec but `claude plugin validate --strict` rejects it");
