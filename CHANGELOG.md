@@ -7,6 +7,11 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 
 ## [Unreleased]
 
+### Added
+
+- `spec-workflow`: `argument-hint` frontmatter, so `/spec-workflow` shows its operations
+  (`init | new-phase <name> | generate-tasks <phase> | migrate`) as you type.
+
 ## [0.2.0] - 2026-12-20
 
 ### Changed

@@ -1,6 +1,7 @@
 ---
 name: spec-workflow
 description: Set up or extend a spec-driven phase workflow in a repo - specs/NN-<name>/ folders (plan.md with an acceptance list, tasks.md), a root PROGRESS.md log, and a contract-style CLAUDE.md. Use when the user wants to initialize the spec workflow in a project, add a new spec phase, generate tasks.md from a completed plan.md, or migrate a repo scaffolded by an older version of this skill (specs/README.md, feature_list.json) to the current layout.
+argument-hint: "init | new-phase <name> | generate-tasks <phase> | migrate"
 ---
 
 # spec-workflow
