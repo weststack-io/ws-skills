@@ -20,6 +20,12 @@ specs, not the build. Implementation begins only on a later, explicit instructio
 the operator ("implement T2", "run the task list"). If the operator's request mixes
 "add a phase" with "build it", author first, report, stop, and let them say "go".
 
+**The contract file.** This skill says `CLAUDE.md` throughout. If the repo keeps its
+agent rules in `AGENTS.md` instead (Codex, Cursor and other agents read that file) and
+has no `CLAUDE.md`, use `AGENTS.md` wherever this skill says `CLAUDE.md`, including in
+the generate-tasks prompt. If both exist, merge into the one that holds the rules; do
+not create a second contract file.
+
 Templates live in `templates/` next to this file. Copy them and fill the
 `{{PLACEHOLDERS}}` — do not regenerate formats from memory. Never leave a
 `{{PLACEHOLDER}}` in a written file.
@@ -84,7 +90,7 @@ Run this prompt against the phase (adapt file paths; keep the constraints verbat
 
 Write the result into the phase's `tasks.md` (status header + Rules + Execution
 protocol + Assumptions + the `### T<n>` entries with **Files / Done when / Verify**,
-per the template's shipped-phase example structure). **Then end the turn: report the
+following the structure of `templates/tasks-full.md`). **Then end the turn: report the
 task list and stop. Implementation is a separate, operator-initiated step — never a
 continuation of this operation, and never implied by approval of a plan that lists
 the tasks.**
