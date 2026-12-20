@@ -8,7 +8,7 @@
       "name": "ws-skills",
       "source": "./",
       "description": "Weststack agent skills. Includes spec-workflow, a spec-driven phase workflow scaffolder.",
-      "version": "0.1.0",
+      "version": "0.2.0",
       "category": "development",
       "keywords": ["skills", "spec-driven", "workflow", "planning"]
     }

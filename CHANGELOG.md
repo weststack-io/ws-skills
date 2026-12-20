@@ -7,6 +7,8 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 
 ## [Unreleased]
 
+## [0.2.0] - 2026-12-20
+
 ### Changed
 
 - `spec-workflow`: `init` no longer creates `specs/README.md`. Its content was a restatement of
@@ -50,5 +52,6 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
   directory for local development.
 - GitHub Actions `Validate` workflow running the validator and `claude plugin validate --strict`.
 
-[Unreleased]: https://github.com/weststack-io/ws-skills/compare/v0.1.0...HEAD
+[Unreleased]: https://github.com/weststack-io/ws-skills/compare/v0.2.0...HEAD
+[0.2.0]: https://github.com/weststack-io/ws-skills/compare/v0.1.0...v0.2.0
 [0.1.0]: https://github.com/weststack-io/ws-skills/releases/tag/v0.1.0

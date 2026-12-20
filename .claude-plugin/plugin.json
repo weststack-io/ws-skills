@@ -1,7 +1,7 @@
 {
   "name": "ws-skills",
   "displayName": "Weststack Skills",
-  "version": "0.1.0",
+  "version": "0.2.0",
   "description": "Weststack agent skills for Claude Code, Codex, Cursor and other agents. Includes spec-workflow: a spec-driven phase workflow scaffolder (specs/NN-<name>/, PROGRESS.md, contract-style CLAUDE.md).",
   "author": { "name": "Weststack", "url": "https://weststack.io" },
   "homepage": "https://github.com/weststack-io/ws-skills",
