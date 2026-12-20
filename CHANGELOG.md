@@ -23,6 +23,8 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 
 ### Fixed
 
+- `spec-workflow`: the description no longer contains `<name>`, which Anthropic's skill spec treats as a
+  forbidden XML tag and which could make a claude.ai upload fail.
 - `spec-workflow`: `generate-tasks` names `templates/tasks-full.md` as the structure to follow, instead of
   an unnamed "shipped-phase example".
 - `scripts/validate-skills.mjs` accepts `disable-model-invocation`, so user-invoked skills pass validation.
