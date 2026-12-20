@@ -7,6 +7,18 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 
 ## [Unreleased]
 
+### Changed
+
+- `spec-workflow`: repos that keep their agent rules in `AGENTS.md` and have no `CLAUDE.md` get the
+  contract sections in `AGENTS.md`. When both files exist, the skill merges into the one that holds the
+  rules instead of creating a second contract file.
+
+### Fixed
+
+- `spec-workflow`: `generate-tasks` names `templates/tasks-full.md` as the structure to follow, instead of
+  an unnamed "shipped-phase example".
+- `scripts/validate-skills.mjs` accepts `disable-model-invocation`, so user-invoked skills pass validation.
+
 ## [0.2.1] - 2026-12-20
 
 ### Added

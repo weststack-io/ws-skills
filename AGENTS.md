@@ -13,8 +13,10 @@ else (manifests, docs, scripts, CI) is packaging that keeps the skills installab
 
 - Every skill is a folder `skills/<name>/` containing `SKILL.md`. The `name` in its frontmatter must equal
   the folder name: lowercase letters, digits and single hyphens, at most 64 characters.
-- Frontmatter is `name` and `description`. `argument-hint`, `license` and `metadata` are allowed when
-  useful. Never add `compatibility`: `claude plugin validate --strict` rejects it.
+- Frontmatter is `name` and `description`. `argument-hint`, `allowed-tools`, `license` and `metadata` are
+  allowed when useful. A user-invoked skill sets `disable-model-invocation: true` so the agent never picks
+  it up on its own; list it under User-invoked in the README. Never add `compatibility`:
+  `claude plugin validate --strict` rejects it.
 - `description` is under 1024 characters and says both what the skill does and when to use it, including
   the trigger phrases a model would match on.
 - `SKILL.md` stays under 500 lines. Long reference material goes in files next to it, linked by relative

@@ -63,6 +63,10 @@ No. `init` merges the template sections into the existing file. Every existing r
 survives, either under the matching section or as its own section. Deleting an existing rule is treated as a
 bug.
 
+**My repo uses `AGENTS.md`, not `CLAUDE.md`. Does it still work?**
+Yes. If the repo has `AGENTS.md` and no `CLAUDE.md`, the skill writes the contract sections into `AGENTS.md`.
+If both exist, it merges into the one that holds the rules and does not create a second file.
+
 **Can I skip sections of `plan.md`?**
 Sections that genuinely do not apply may be dropped, but Context, Design and Verification never are.
 
