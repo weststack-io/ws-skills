@@ -1,7 +1,10 @@
 #!/usr/bin/env bash
 # package-skills.sh: build one ZIP per skill for upload to Claude (desktop app or claude.ai).
 #
-# Usage: scripts/package-skills.sh [out-dir]     (default out-dir: dist/)
+# Usage: scripts/package-skills.sh [out-dir] [repo-root]
+#   out-dir    where the ZIPs go (default: dist/ under repo-root)
+#   repo-root  checkout whose skills/ to package (default: the parent of this script's directory). The
+#              release workflow passes a tag's checkout here, so older tags package with this script.
 #
 # Each skills/<name>/ (or skills/<bucket>/<name>/) with a SKILL.md becomes <out-dir>/<name>.zip, with the
 # skill folder at the root of the archive (<name>/SKILL.md, <name>/templates/...). Claude rejects an upload
@@ -15,7 +18,7 @@
 
 set -euo pipefail
 
-root="$(cd "$(dirname "$0")/.." && pwd -P)"
+root="$(cd "${2:-$(dirname "$0")/..}" && pwd -P)"
 out="${1:-$root/dist}"
 mkdir -p "$out"
 out="$(cd "$out" && pwd -P)"
