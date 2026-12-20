@@ -30,7 +30,7 @@ const ROOT = resolve(rootIdx >= 0 ? args[rootIdx + 1] : join(dirname(fileURLToPa
 
 const NAME_RE = /^[a-z0-9]+(-[a-z0-9]+)*$/;
 const SEMVER_RE = /^\d+\.\d+\.\d+(-[0-9A-Za-z.-]+)?(\+[0-9A-Za-z.-]+)?$/;
-const ALLOWED_KEYS = new Set(["name", "description", "license", "metadata", "allowed-tools", "argument-hint"]);
+const ALLOWED_KEYS = new Set(["name", "description", "license", "metadata", "allowed-tools", "argument-hint", "disable-model-invocation"]);
 const MAX_SKILL_LINES = 500;
 const MAX_DESCRIPTION = 1024;
 const MAX_NAME = 64;
