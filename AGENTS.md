@@ -1,7 +1,8 @@
 # AGENTS.md
 
-Rules for anyone, human or agent, editing this repository. `CLAUDE.md` points here so Claude Code and Codex
-read the same file.
+Rules for anyone, human or agent, editing this repository. There is no root `CLAUDE.md`: a plugin-root
+`CLAUDE.md` fails `claude plugin validate --strict`, because plugins do not ship it as context. Claude Code
+does not load this file automatically, so point your agent at it when you start working here.
 
 ## What this repo is
 
@@ -44,8 +45,8 @@ claude plugin validate ./skills --strict
 ```
 
 `claude plugin validate .` runs in marketplace mode: it validates `marketplace.json`, follows `source: "./"` into
-`plugin.json` and checks that too (unknown fields, version agreement). Do not validate `plugin.json` directly
-under `--strict`: it warns that the root `CLAUDE.md` is not shipped as plugin context, which is intended here.
+`plugin.json` and checks that too (unknown fields, version agreement). Do not add a root `CLAUDE.md`: both
+modes warn that it is not shipped as plugin context, and `--strict` fails on that warning.
 
 Always validate the repo checkout, not `~/.claude/skills`: the component scanner skips linked folders.
 

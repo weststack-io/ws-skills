@@ -146,7 +146,7 @@ skills/<name>/        one folder per skill: SKILL.md, agents/openai.yaml, plus a
 docs/<name>.md        human-facing page per skill
 .claude-plugin/       plugin.json (Claude Code plugin) and marketplace.json (this repo as a marketplace)
 scripts/              validate-skills.mjs, link-skills.ps1, link-skills.sh
-AGENTS.md             rules for maintainers and for agents editing this repo (CLAUDE.md points here)
+AGENTS.md             rules for maintainers and for agents editing this repo
 ```
 
 ## Contributing
