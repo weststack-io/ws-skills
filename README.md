@@ -59,6 +59,29 @@ Uninstall with `claude plugin uninstall ws-skills@weststack`.
 </details>
 
 <details>
+<summary><strong>Claude desktop app and claude.ai</strong></summary>
+
+Two routes. Both need code execution on: Settings > Capabilities > "Code execution and file creation"
+(on Team and Enterprise plans an owner may need to allow skills first).
+
+**Add this repo as a marketplace (updates in place).** Open **Plugins** in the sidebar (**Customize** on
+older layouts), choose **Add marketplace**, enter `weststack-io/ws-skills`, then install **ws-skills**. Click
+**Update** on the marketplace later to pick up new versions. Plugins from a marketplace load in Cowork and
+the Code tab.
+
+**Upload a skill ZIP (also works in Chat).** Download `<skill>.zip` from the
+[latest release](https://github.com/weststack-io/ws-skills/releases/latest), then go to **Plugins** >
+**Add** > **Upload plugin** and choose the file. Do not unzip it or rezip it yourself: the archive holds
+the skill folder, whose name must match the skill's `name`. An upload does not update itself; upload the
+new ZIP after each release.
+
+**For a whole organization (Team, Enterprise).** An owner adds `weststack-io/ws-skills` under
+**Organization settings** > **Plugins** > **Marketplaces** and can mark ws-skills as required, so every member
+gets it without installing anything.
+
+</details>
+
+<details>
 <summary><strong>Any agent via skills.sh (Claude Code, Codex, Cursor, Cline, OpenCode, ...)</strong></summary>
 
 ```bash
@@ -135,6 +158,8 @@ worked.
 
 - Plugin users: `claude plugin marketplace update weststack`, then `claude plugin update ws-skills@weststack`.
 - skills.sh users: `npx skills@latest update`.
+- Claude desktop: click **Update** on the `weststack-io/ws-skills` marketplace, or upload the new ZIP from
+  the latest release.
 - Contributors: `scripts/link-skills.ps1` (Windows) or `scripts/link-skills.sh` (macOS, Linux, WSL) links
   every skill in this checkout into `~/.claude/skills`, so `git pull` updates the live skill. Do not also
   keep the plugin installed, or the skill shows up twice.
@@ -145,7 +170,7 @@ worked.
 skills/<name>/        one folder per skill: SKILL.md, agents/openai.yaml, plus any templates or scripts
 docs/<name>.md        human-facing page per skill
 .claude-plugin/       plugin.json (Claude Code plugin) and marketplace.json (this repo as a marketplace)
-scripts/              validate-skills.mjs, link-skills.ps1, link-skills.sh
+scripts/              validate-skills.mjs, package-skills.sh, link-skills.ps1, link-skills.sh
 AGENTS.md             rules for maintainers and for agents editing this repo
 ```
 

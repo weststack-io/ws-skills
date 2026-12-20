@@ -7,6 +7,14 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 
 ## [Unreleased]
 
+### Added
+
+- Release ZIPs: pushing a version tag attaches one ZIP per skill to the GitHub release
+  (`.github/workflows/release.yml`, built by `scripts/package-skills.sh`), for upload in the Claude desktop
+  app or claude.ai.
+- README: install instructions for the Claude desktop app and claude.ai (marketplace, ZIP upload,
+  organization-wide).
+
 ### Changed
 
 - `spec-workflow`: repos that keep their agent rules in `AGENTS.md` and have no `CLAUDE.md` get the

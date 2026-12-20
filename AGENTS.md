@@ -70,6 +70,11 @@ One commit, `Release x.y.z`, that:
 3. is tagged `vx.y.z` once it is on `main` (`claude plugin tag .` creates a `ws-skills--vx.y.z` tag after checking that
    both manifests agree, if you prefer that convention).
 
+Pushing a `v*` tag runs the `Release` workflow: it validates the tagged commit, builds one ZIP per skill with
+`scripts/package-skills.sh`, creates the GitHub release if it does not exist yet and attaches the ZIPs.
+Those ZIPs are what Claude desktop and claude.ai users upload. To add ZIPs to an older release, run the
+workflow by hand (Actions > Release > Run workflow) with its tag.
+
 Patch for wording fixes, minor for a new skill or a new operation in an existing skill, major for a change
 that breaks what a skill produces in a user's repo.
 
