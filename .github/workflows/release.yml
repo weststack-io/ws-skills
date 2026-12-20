@@ -1,0 +1,45 @@
+name: Release
+
+# Attaches one ZIP per skill to the GitHub release for a version tag, ready to upload in the Claude
+# desktop app or claude.ai (Plugins > Add > Upload plugin). Runs when a vX.Y.Z tag is pushed; run it by hand
+# with a tag to add ZIPs to a release that already exists.
+
+on:
+  push:
+    tags: ["v*"]
+  workflow_dispatch:
+    inputs:
+      tag:
+        description: "Existing tag to package, for example v0.2.1"
+        required: true
+
+permissions:
+  contents: write
+
+jobs:
+  package:
+    runs-on: ubuntu-latest
+    env:
+      TAG: ${{ inputs.tag || github.ref_name }}
+      GH_TOKEN: ${{ github.token }}
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          ref: ${{ env.TAG }}
+
+      - uses: actions/setup-node@v7
+        with:
+          node-version: 22
+
+      - name: Validate skills and packaging
+        run: node scripts/validate-skills.mjs --strict
+
+      - name: Build skill ZIPs
+        run: bash scripts/package-skills.sh dist
+
+      - name: Create the release if needed and attach the ZIPs
+        run: |
+          if ! gh release view "$TAG" >/dev/null 2>&1; then
+            gh release create "$TAG" --title "${TAG#v}" --notes "See CHANGELOG.md for what changed in ${TAG#v}."
+          fi
+          gh release upload "$TAG" dist/*.zip --clobber
