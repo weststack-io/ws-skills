@@ -3,6 +3,10 @@ name: Release
 # Attaches one ZIP per skill to the GitHub release for a version tag, ready to upload in the Claude
 # desktop app or claude.ai (Plugins > Add > Upload plugin). Runs when a vX.Y.Z tag is pushed; run it by hand
 # with a tag to add ZIPs to a release that already exists.
+#
+# The tag is checked out at the workspace root and validated with its own validator, so an older tag is
+# held to the rules it shipped under. The packaging script comes from the commit this workflow runs from
+# (checked out to .release-tools/), because older tags predate scripts/package-skills.sh.
 
 on:
   push:
@@ -27,6 +31,10 @@ jobs:
         with:
           ref: ${{ env.TAG }}
 
+      - uses: actions/checkout@v7
+        with:
+          path: .release-tools
+
       - uses: actions/setup-node@v7
         with:
           node-version: 22
@@ -35,7 +43,7 @@ jobs:
         run: node scripts/validate-skills.mjs --strict
 
       - name: Build skill ZIPs
-        run: bash scripts/package-skills.sh dist
+        run: bash .release-tools/scripts/package-skills.sh "$PWD/dist" "$PWD"
 
       - name: Create the release if needed and attach the ZIPs
         run: |

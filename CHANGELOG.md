@@ -7,6 +7,8 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 
 ## [Unreleased]
 
+## [0.3.0] - 2026-12-20
+
 ### Added
 
 - Release ZIPs: pushing a version tag attaches one ZIP per skill to the GitHub release
@@ -23,9 +25,15 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 
 ### Fixed
 
+- `spec-workflow`: the description no longer contains `<name>`, which Anthropic's skill spec treats as a
+  forbidden XML tag and which could make a claude.ai upload fail.
 - `spec-workflow`: `generate-tasks` names `templates/tasks-full.md` as the structure to follow, instead of
   an unnamed "shipped-phase example".
 - `scripts/validate-skills.mjs` accepts `disable-model-invocation`, so user-invoked skills pass validation.
+- Release ZIPs upload cleanly to claude.ai and the Claude desktop app: `scripts/package-skills.sh` drops
+  frontmatter keys those uploads reject (such as `argument-hint`) from the ZIP's copy of `SKILL.md`.
+- `scripts/validate-skills.mjs` fails on XML-style tags in a skill's name or description and on the
+  reserved words `anthropic` and `claude` in its name, matching Anthropic's skill spec.
 
 ## [0.2.1] - 2026-12-20
 
@@ -79,7 +87,8 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
   directory for local development.
 - GitHub Actions `Validate` workflow running the validator and `claude plugin validate --strict`.
 
-[Unreleased]: https://github.com/weststack-io/ws-skills/compare/v0.2.1...HEAD
+[Unreleased]: https://github.com/weststack-io/ws-skills/compare/v0.3.0...HEAD
+[0.3.0]: https://github.com/weststack-io/ws-skills/compare/v0.2.1...v0.3.0
 [0.2.1]: https://github.com/weststack-io/ws-skills/compare/v0.2.0...v0.2.1
 [0.2.0]: https://github.com/weststack-io/ws-skills/compare/v0.1.0...v0.2.0
 [0.1.0]: https://github.com/weststack-io/ws-skills/releases/tag/v0.1.0

@@ -17,6 +17,12 @@ else (manifests, docs, scripts, CI) is packaging that keeps the skills installab
   allowed when useful. A user-invoked skill sets `disable-model-invocation: true` so the agent never picks
   it up on its own; list it under User-invoked in the README. Never add `compatibility`:
   `claude plugin validate --strict` rejects it.
+- `name` and `description` contain no XML-style tags such as `<name>` (write `NN-name`, not `NN-<name>`),
+  and `name` does not contain `anthropic` or `claude`. Anthropic's skill spec rejects both.
+- Uploads to claude.ai and the Claude desktop app accept only `name`, `description`, `license`,
+  `compatibility`, `metadata` and `allowed-tools`. `scripts/package-skills.sh` strips every other key from the
+  ZIP's copy of `SKILL.md`, so Claude Code-only keys such as `argument-hint` are fine in the repo, but the
+  skill must still make sense without them.
 - `description` is under 1024 characters and says both what the skill does and when to use it, including
   the trigger phrases a model would match on.
 - `SKILL.md` stays under 500 lines. Long reference material goes in files next to it, linked by relative
