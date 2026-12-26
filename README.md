@@ -148,7 +148,9 @@ also type `/spec-workflow`. In a new project the operations run in this order:
 4. **Build the phase.** Once you are happy with the task list, start the work yourself. In Claude Code, use
    [`/goal`](https://code.claude.com/docs/en/goal) to run the whole phase:
    `/goal read the specs/01-<name>/* files, and fully complete all the tasks for phase 01`. See
-   [Building a phase](docs/spec-workflow.md#building-a-phase).
+   [Building a phase](docs/spec-workflow.md#building-a-phase). You end up with the feature and its tests, one
+   commit per task, a `PROGRESS.md` entry for each task, and a gate entry that proves every acceptance item
+   ([what you get](docs/spec-workflow.md#what-you-get)).
 5. **new-phase** for every later phase. Say: "Add a new spec phase called `<name>`." Then repeat steps 2
    to 4.
 

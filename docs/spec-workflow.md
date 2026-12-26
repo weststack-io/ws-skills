@@ -106,6 +106,34 @@ task is committed and the gate entry in PROGRESS.md is shown with real output fo
 `/goal` does not change your permission mode, so use auto mode if you want the run to be unattended. To stay
 closer to the work, or in an agent without `/goal`, ask for one task at a time: "implement T2 of phase 02".
 
+## What you get
+
+Run a phase to the end, with `/goal` or a comparable prompt, and the task list and contract the skill wrote
+steer the agent through it. While it runs:
+
+- **Tasks in order.** One task at a time, in dependency order. The next does not start until the last is
+  committed.
+- **Subagents where the plan calls for them.** The task list can assign tasks to fresh subagents, each
+  briefed with its task, the plan sections it cites and the gotchas from the task before. This needs an agent
+  that supports subagents. If you want them, say so when you generate the tasks, and check the execution
+  protocol in `tasks.md` when you review it.
+- **Checks as it goes.** Each task's verify command runs before the task is called done.
+
+When it finishes, the repo holds:
+
+- **The working feature, with its tests.** Tests ship in the same commit as the behaviour they cover.
+- **A readable history.** One commit per task, named `T<n>: <summary>`, so a change is easy to review or
+  revert.
+- **A progress record.** `PROGRESS.md` has an entry per task: what changed, the verify command and its real
+  output, any deviations or gotchas, and notes for the next task.
+- **Proof that it is done.** The gate entry lists every acceptance item with the output that proves it. If
+  something could not be proven, the entry says the phase is blocked and why.
+- **The design record.** `plan.md`, marked `shipped`, keeps the decisions, non-goals and risks for whoever
+  builds the next phase.
+
+These are instructions the agent follows, not something the skill enforces, so read the gate entry before you
+rely on the result.
+
 ## Common questions
 
 **Will it overwrite my `CLAUDE.md`?**
