@@ -114,7 +114,8 @@ steer the agent through it. While it runs:
 - **Tasks in order.** One task at a time, in dependency order. The next does not start until the last is
   committed.
 - **A fresh subagent per task.** The main session orchestrates and hands each implementation task to a new
-  subagent, briefed with only that task, the plan sections it cites and the gotchas from earlier tasks. This
+  subagent, told to read `CLAUDE.md` first and briefed with only that task, the plan sections it cites and
+  the gotchas from earlier tasks. This
   keeps the main context small over a long phase. The main session reviews each diff, re-runs the check
   itself and makes the commit. Simple tasks can go to a faster model and critical ones to the strongest.
 - **Checks as it goes.** Each task's verify command runs before the task is called done.

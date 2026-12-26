@@ -13,7 +13,7 @@ dependency-ordered; the phase ends with the Definition of Done satisfied.
 
 1. One task at a time; do not start T<n+1> until T<n> is committed.
 2. Fresh subagent per implementation task, under the subagent rules in `CLAUDE.md`
-   (Working Agreement): self-contained brief, orchestrator reviews the diff, re-runs
+   (Working Agreement): self-contained brief that starts with "read `CLAUDE.md` first", orchestrator reviews the diff, re-runs
    Verify itself and commits. Who runs what:
    - **Subagent:** {{task ids, grouped by model tier, e.g. "fast tier: T5; mid tier: T3,
      T4; strongest: T2"}}

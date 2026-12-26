@@ -54,8 +54,9 @@ directly after Purpose, so it cannot be missed.}}
 - Show the diff summary before moving on
 - **Subagent per task.** The main session orchestrates; it spawns a fresh-context
   subagent for each implementation task instead of implementing in its own context.
-  - Brief: the task entry verbatim, the plan sections it cites, and gotchas from the
-    previous tasks' `PROGRESS.md` entries. Never the whole conversation
+  - Brief: an instruction to read this file first, the task entry verbatim, the plan
+    sections it cites, and gotchas from the previous tasks' `PROGRESS.md` entries. Never
+    the whole conversation
   - Model: the cheapest tier that cannot hurt the result for mechanical or tightly
     specified tasks, the strongest for design-heavy or critical ones; when in doubt, go
     one tier up. A tier pinned in `tasks.md` wins
