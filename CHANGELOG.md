@@ -7,6 +7,31 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 
 ## [Unreleased]
 
+### Added
+
+- `spec-workflow` docs: a Purpose section on the docs page, and a short version in the README, explaining what
+  the workflow is for (a formal, scalable structure for building an application out incrementally) and when
+  it is more process than the work needs.
+- `spec-workflow` docs: how to build a finished phase with Claude Code's `/goal`, and what you
+  have when it finishes.
+
+### Changed
+
+- `spec-workflow`: a fresh subagent per implementation task is now the default. The rule (self-contained
+  brief, model tier per task, orchestrator reviews, re-verifies and commits) is written into the Working
+  Agreement in `CLAUDE.md`, and `generate-tasks` assigns every task to a subagent, the orchestrator or the
+  operator. It was an optional blank in the `tasks.md` template.
+- `spec-workflow`: commit rules in the Working Agreement. Each task is one atomic commit directly on the
+  default branch, with a message that says specifically what changed, and is small enough to review in one
+  sitting. A protected branch or an existing branching rule wins, and nothing is pushed unless asked.
+- `spec-workflow`: the Working Agreement no longer tells the agent to stop after every task when the operator
+  asked for the whole phase, for example with `/goal`.
+- `spec-workflow`: `init` says outright that it creates `CLAUDE.md` when the repo has no contract file.
+
+### Fixed
+
+- `spec-workflow` docs: the page said the skill has three operations; it has four.
+
 ## [0.3.0] - 2026-12-20
 
 ### Added

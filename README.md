@@ -128,20 +128,31 @@ directory (for example `.agents/skills/` for Cursor, Cline and OpenCode); drop t
 
 ## Using spec-workflow
 
+Use it to give a project a formal, scalable structure for its software architecture and to build the
+application out incrementally. Each feature, or group of related features, becomes a numbered phase that is
+designed, broken into tasks, built and proven before the next one builds on it. The
+[docs page](docs/spec-workflow.md#purpose) says more about the intent and when it is worth the process.
+
 The skill is model-invoked, so describe what you want and the agent picks it up. In Claude Code you can
 also type `/spec-workflow`. In a new project the operations run in this order:
 
 1. **init** (once per repo). Say: "Set up the spec workflow in this repo; the first phase is `<name>`."
    The skill reads the repo first, then creates a root `PROGRESS.md` and `specs/01-<name>/` with
    `plan.md` and a `tasks.md` stub. It adds the contract
-   sections to `CLAUDE.md` and a pointer to the workflow in your README.
+   sections to `CLAUDE.md` (creating it if there is none) and a pointer to the workflow in your README.
 2. **Fill in `plan.md`.** Context, Design and Verification are mandatory. The other sections can be
    dropped when they genuinely do not apply.
 3. **generate-tasks.** Say: "Generate tasks.md for phase 01 from its plan." The skill writes a
    dependency-ordered task list (files touched, done-when criteria and the exact verify command for each
    task) and stops for your review before anything is implemented.
-4. **new-phase** for every later phase. Say: "Add a new spec phase called `<name>`." Then repeat steps 2
-   and 3.
+4. **Build the phase.** Once you are happy with the task list, start the work yourself. In Claude Code, use
+   [`/goal`](https://code.claude.com/docs/en/goal) to run the whole phase:
+   `/goal read the specs/01-<name>/* files, and fully complete all the tasks for phase 01`. See
+   [Building a phase](docs/spec-workflow.md#building-a-phase). You end up with the feature and its tests, one
+   commit per task, a `PROGRESS.md` entry for each task, and a gate entry that proves every acceptance item
+   ([what you get](docs/spec-workflow.md#what-you-get)).
+5. **new-phase** for every later phase. Say: "Add a new spec phase called `<name>`." Then repeat steps 2
+   to 4.
 
 Set up with an older version of the skill? Say: "Migrate this repo to the current spec-workflow layout."
 The **migrate** operation moves the old `specs/README.md` and `feature_list.json` content to where it now

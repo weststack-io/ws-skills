@@ -37,7 +37,8 @@ Templates live in `templates/` next to this file. Copy them and fill the
 2. Create root `PROGRESS.md` from `templates/PROGRESS.md`. Its index table is the one
    list of phases.
 3. Create the first phase with Operation 2.
-4. CLAUDE.md: apply `templates/CLAUDE-sections.md`, adapting Purpose / Stack &
+4. CLAUDE.md: create it if the repo has no contract file. Apply
+   `templates/CLAUDE-sections.md`, adapting Purpose / Stack &
    Constraints / Architecture / Testing / Definition of Done to what the repo actually
    is. **Merge with any existing CLAUDE.md — every existing rule, guardrail, and
    gotcha must survive**, placed into whichever section fits (or kept as its own
@@ -75,8 +76,13 @@ Run this prompt against the phase (adapt file paths; keep the constraints verbat
 >   acceptance ids it proves, or "none" for enabling work)
 > - the exact command I run to verify it
 >
+> Then assign every task to one runner: a fresh subagent (the default for implementation
+> tasks, with a model tier), the orchestrator directly (scaffold and gate), or the
+> operator (anything interactive that cannot be delegated).
+>
 > Constraints on the plan:
 > - Each task independently verifiable and small enough to be one atomic commit
+> - Each task is one idea a person can review in one sitting; split anything larger
 > - No task touches more than 2 source files (tests excluded)
 > - Tests ship with the task that implements the behavior, not batched at the end
 > - The last task is the gate: it runs every plan §6 proof and records the outputs
@@ -110,7 +116,8 @@ never rewrite them or invent proof output.
    and gate-entry templates from `templates/PROGRESS.md`. Keep every existing entry.
 4. `CLAUDE.md`: replace the `specs/` and `PROGRESS.md` Architecture lines and the
    `feature_list.json` Definition-of-Done line with their counterparts in
-   `templates/CLAUDE-sections.md`. Every other existing rule survives.
+   `templates/CLAUDE-sections.md`. Add the subagent-per-task rule from its Working
+   Agreement if the repo has no equivalent. Every other existing rule survives.
 5. Each phase's `plan.md §6`: convert to the acceptance list. Each entry in the
    phase's `feature_list.json` becomes one item — same id, `description` as the
    statement, `steps` as the proof. Keep commands already in §6 as proofs or as the
@@ -140,6 +147,15 @@ One commit per repo; no phase or PROGRESS entry of its own, since no behaviour c
   with output shown, recorded in the phase's gate entry in `PROGRESS.md` — evidence,
   not memory. Same for claiming any task done. The plan's status header flips to
   `shipped` only after the gate entry exists.
+- Subagent per task: when a phase is built, each implementation task runs in a fresh
+  subagent with a self-contained brief; the orchestrator reviews the diff, re-runs Verify
+  and commits. The full rule lives in the Working Agreement section of `CLAUDE.md`, and
+  `tasks.md` records who runs each task. init must write that rule; generate-tasks adds
+  it to `CLAUDE.md` if it is missing.
+- Commits go directly to the default branch, one per task, with a descriptive message;
+  a protected branch or a repo rule requiring pull requests wins. The full rule lives in
+  the Working Agreement; init and generate-tasks write it where it is missing, and an
+  existing branching rule in the repo is kept, not replaced.
 - Execution protocol: ONE task at a time; one atomic commit per task (`T<n>: <summary>`);
   ≤2 source files per task excluding tests/docs; the task's PROGRESS.md entry
   (`### T<n> — <title> (YYYY-MM-DD)` with Did / Verify / Deviations-gotchas /
