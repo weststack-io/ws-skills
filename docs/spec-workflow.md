@@ -113,10 +113,10 @@ steer the agent through it. While it runs:
 
 - **Tasks in order.** One task at a time, in dependency order. The next does not start until the last is
   committed.
-- **Subagents where the plan calls for them.** The task list can assign tasks to fresh subagents, each
-  briefed with its task, the plan sections it cites and the gotchas from the task before. This needs an agent
-  that supports subagents. If you want them, say so when you generate the tasks, and check the execution
-  protocol in `tasks.md` when you review it.
+- **A fresh subagent per task.** The main session orchestrates and hands each implementation task to a new
+  subagent, briefed with only that task, the plan sections it cites and the gotchas from earlier tasks. This
+  keeps the main context small over a long phase. The main session reviews each diff, re-runs the check
+  itself and makes the commit. Simple tasks can go to a faster model and critical ones to the strongest.
 - **Checks as it goes.** Each task's verify command runs before the task is called done.
 
 When it finishes, the repo holds:
@@ -144,6 +144,15 @@ bug.
 **My repo uses `AGENTS.md`, not `CLAUDE.md`. Does it still work?**
 Yes. If the repo has `AGENTS.md` and no `CLAUDE.md`, the skill writes the contract sections into `AGENTS.md`.
 If both exist, it merges into the one that holds the rules and does not create a second file.
+
+**What if there is no `CLAUDE.md` yet?**
+`init` creates one from the template, filled in for your project.
+
+**Where are the subagent rules, and can I change them?**
+The rule is in the Working Agreement section of `CLAUDE.md`, and the execution protocol in each `tasks.md`
+lists which tasks go to subagents, which the main session runs and which need you. Edit either one; you see
+the assignments when you review the task list. An agent without subagents works through the tasks directly.
+If your repo was set up before this rule existed, the next `generate-tasks` adds it to `CLAUDE.md`.
 
 **Can I skip sections of `plan.md`?**
 Sections that genuinely do not apply may be dropped, but Context, Design and Verification never are.

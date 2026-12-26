@@ -15,6 +15,16 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 - `spec-workflow` docs: how to build a finished phase with Claude Code's `/goal`, and what you
   have when it finishes.
 
+### Changed
+
+- `spec-workflow`: a fresh subagent per implementation task is now the default. The rule (self-contained
+  brief, model tier per task, orchestrator reviews, re-verifies and commits) is written into the Working
+  Agreement in `CLAUDE.md`, and `generate-tasks` assigns every task to a subagent, the orchestrator or the
+  operator. It was an optional blank in the `tasks.md` template.
+- `spec-workflow`: the Working Agreement no longer tells the agent to stop after every task when the operator
+  asked for the whole phase, for example with `/goal`.
+- `spec-workflow`: `init` says outright that it creates `CLAUDE.md` when the repo has no contract file.
+
 ### Fixed
 
 - `spec-workflow` docs: the page said the skill has three operations; it has four.

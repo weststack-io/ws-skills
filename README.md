@@ -139,7 +139,7 @@ also type `/spec-workflow`. In a new project the operations run in this order:
 1. **init** (once per repo). Say: "Set up the spec workflow in this repo; the first phase is `<name>`."
    The skill reads the repo first, then creates a root `PROGRESS.md` and `specs/01-<name>/` with
    `plan.md` and a `tasks.md` stub. It adds the contract
-   sections to `CLAUDE.md` and a pointer to the workflow in your README.
+   sections to `CLAUDE.md` (creating it if there is none) and a pointer to the workflow in your README.
 2. **Fill in `plan.md`.** Context, Design and Verification are mandatory. The other sections can be
    dropped when they genuinely do not apply.
 3. **generate-tasks.** Say: "Generate tasks.md for phase 01 from its plan." The skill writes a

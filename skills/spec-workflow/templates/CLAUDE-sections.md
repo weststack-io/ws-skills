@@ -48,8 +48,23 @@ directly after Purpose, so it cannot be missed.}}
 
 ## Working Agreement (for the agent)
 
-- Implement ONE task from `specs/<phase>/tasks.md` at a time; stop and report
+- Implement ONE task from `specs/<phase>/tasks.md` at a time, in order, never in parallel.
+  Stop and report after each, unless the operator asked for the whole phase; then
+  continue to the next task once the current one is committed
 - Show the diff summary before moving on
+- **Subagent per task.** The main session orchestrates; it spawns a fresh-context
+  subagent for each implementation task instead of implementing in its own context.
+  - Brief: the task entry verbatim, the plan sections it cites, and gotchas from the
+    previous tasks' `PROGRESS.md` entries. Never the whole conversation
+  - Model: the cheapest tier that cannot hurt the result for mechanical or tightly
+    specified tasks, the strongest for design-heavy or critical ones; when in doubt, go
+    one tier up. A tier pinned in `tasks.md` wins
+  - The subagent touches only its task's files and does not commit. The orchestrator
+    reviews the diff, re-runs the task's Verify itself (a subagent's claim is not
+    evidence), and makes the commit
+  - The scaffold task and the gate run in the main session. Tasks that need the
+    operator (sign-ins, live deploys, admin consoles) are never delegated
+  - If the agent has no subagents, it implements each task directly under the same rules
 - If a requirement is ambiguous, ask instead of assuming
 - Do not refactor unrelated code; historical docs are records — annotate, don't rewrite
 - Append the task's `PROGRESS.md` entry before committing so it ships in the commit
