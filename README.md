@@ -128,6 +128,11 @@ directory (for example `.agents/skills/` for Cursor, Cline and OpenCode); drop t
 
 ## Using spec-workflow
 
+Use it to give a project a formal, scalable structure for its software architecture and to build the
+application out incrementally. Each feature, or group of related features, becomes a numbered phase that is
+designed, broken into tasks, built and proven before the next one builds on it. The
+[docs page](docs/spec-workflow.md#purpose) says more about the intent and when it is worth the process.
+
 The skill is model-invoked, so describe what you want and the agent picks it up. In Claude Code you can
 also type `/spec-workflow`. In a new project the operations run in this order:
 

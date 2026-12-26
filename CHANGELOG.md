@@ -7,6 +7,16 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 
 ## [Unreleased]
 
+### Added
+
+- `spec-workflow` docs: a Purpose section on the docs page, and a short version in the README, explaining what
+  the workflow is for (a formal, scalable structure for building an application out incrementally) and when
+  it is more process than the work needs.
+
+### Fixed
+
+- `spec-workflow` docs: the page said the skill has three operations; it has four.
+
 ## [0.3.0] - 2026-12-20
 
 ### Added

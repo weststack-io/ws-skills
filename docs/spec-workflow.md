@@ -4,6 +4,27 @@ Set up and run a spec-driven phase workflow in any repository.
 
 Skill source: [`skills/spec-workflow/SKILL.md`](../skills/spec-workflow/SKILL.md).
 
+## Purpose
+
+spec-workflow gives a project a formal, repeatable structure for its software architecture, so that the
+design can grow with the application. It is meant for building an application out incrementally, a feature or
+a group of related features at a time, instead of designing everything up front or letting the architecture
+emerge from a series of chat sessions.
+
+Each increment is a phase, and each phase goes through the same loop:
+
+1. **Decide.** Write down the design, the decisions behind it, what is out of scope and what must not change.
+2. **Break down.** Turn the plan into small tasks, each with its own check, and review them before any code
+   is written.
+3. **Build.** Implement one task at a time and log what happened.
+4. **Prove.** Close the phase by running the proof for every item on its acceptance list.
+
+The next phase then starts from a written, proven base. Over time the `specs/` folders become the record of
+how the architecture got to where it is and why, which a new teammate or a fresh agent session can read
+instead of reconstructing it from the code.
+
+The skill itself only writes the documents. Building starts when you tell the agent to implement a task.
+
 ## What it does
 
 Work is organised into numbered **phases**. Each phase is a folder `specs/NN-<kebab-name>/` holding:
@@ -24,7 +45,7 @@ whatever `CLAUDE.md` the repo already has. The Architecture section is where the
 status header rule and the plan-over-tasks precedence live. There is no separate `specs/README.md`; the
 rules have one home.
 
-The skill has three operations:
+The skill has four operations:
 
 1. **init**: first-time setup. Reads the repo (language, build and test commands, existing `CLAUDE.md` and
    docs), creates `PROGRESS.md`, creates the first phase, merges the `CLAUDE.md` sections, and adds a
@@ -43,6 +64,8 @@ skill gets the same shapes.
 
 ## When to reach for it
 
+- You are building out an application's features step by step and want the architecture to stay deliberate
+  and documented as it grows.
 - You are starting a project, or bringing an existing one under a written plan, and want the agent to work
   from specs instead of chat history.
 - You are about to start a new chunk of work and want it planned as a phase with its own plan, tasks and
@@ -55,6 +78,9 @@ skill gets the same shapes.
 Say what you want in plain words ("set up the spec workflow here", "add a new spec phase called billing",
 "generate tasks for phase 02"). The skill is model-invoked, so the agent picks it up. In Claude Code you can
 also type `/spec-workflow`.
+
+It is more process than a one-off script, a throwaway prototype or a small bug fix needs. For those, just ask
+the agent for the change.
 
 ## Common questions
 
