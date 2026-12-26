@@ -122,8 +122,8 @@ steer the agent through it. While it runs:
 When it finishes, the repo holds:
 
 - **The working feature, with its tests.** Tests ship in the same commit as the behaviour they cover.
-- **A readable history.** One commit per task, named `T<n>: <summary>`, so a change is easy to review or
-  revert.
+- **A readable history.** One small commit per task on `main`, each with a descriptive message, so a change is
+  easy to review or revert.
 - **A progress record.** `PROGRESS.md` has an entry per task: what changed, the verify command and its real
   output, any deviations or gotchas, and notes for the next task.
 - **Proof that it is done.** The gate entry lists every acceptance item with the output that proves it. If
@@ -154,6 +154,10 @@ lists which tasks go to subagents, which the main session runs and which need yo
 the assignments when you review the task list. An agent without subagents works through the tasks directly.
 If your repo was set up before this rule existed, the next `generate-tasks` adds it to `CLAUDE.md`.
 
+**What if we work with branches and pull requests?**
+Committing to `main` is only the default. A protected branch, or a branching rule already in your `CLAUDE.md`,
+wins. The agent commits locally and does not push unless you ask or your `CLAUDE.md` says to.
+
 **Can I skip sections of `plan.md`?**
 Sections that genuinely do not apply may be dropped, but Context, Design and Verification never are.
 
@@ -168,8 +172,9 @@ So you can review the breakdown before the agent implements anything. The genera
 things the agent found ambiguous, the assumptions it made, and what it is deliberately not building.
 
 **What are the rules during implementation?**
-One task at a time. One atomic commit per task, named `T<n>: <summary>`. At most two source files per task,
-tests excluded. Tests ship with the task they cover. The task's `PROGRESS.md` entry is appended before the
+One task at a time. One atomic commit per task, made directly on `main`, with a message that says
+specifically what changed: `T4: reject invoices with a negative total`, not `T4: update validation`. Each
+task is one idea a person can review in one sitting, at most two source files, tests excluded. Tests ship with the task they cover. The task's `PROGRESS.md` entry is appended before the
 commit so it ships in the same commit.
 
 **I set this up with an older version. What changes?**

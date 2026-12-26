@@ -21,7 +21,9 @@ dependency-ordered; the phase ends with the Definition of Done satisfied.
    - **Operator-run, cannot be delegated:** {{task ids and why, or "none"}}
 3. Run the task's Verify command in the same turn as the claim.
 4. Append the task's PROGRESS.md entry before committing so it ships in the commit.
-5. Commit message `T<n>: <summary>`; the gate commit is `{{M#}}: <summary>`.
+5. Commit directly to the default branch, one commit per task, under the commit rules in
+   `CLAUDE.md`. Subject `T<n>: <what changed, specifically>`, with a body saying why unless
+   it is obvious; the gate commit is `{{M#}}: <what the phase delivered>`.
 6. The last task is the gate: run every acceptance proof from `plan.md §6`, record each
    id with its real output in the phase's gate entry in PROGRESS.md, and flip the status
    headers of `plan.md` and this file to `shipped <date>`.

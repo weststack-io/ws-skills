@@ -82,6 +82,7 @@ Run this prompt against the phase (adapt file paths; keep the constraints verbat
 >
 > Constraints on the plan:
 > - Each task independently verifiable and small enough to be one atomic commit
+> - Each task is one idea a person can review in one sitting; split anything larger
 > - No task touches more than 2 source files (tests excluded)
 > - Tests ship with the task that implements the behavior, not batched at the end
 > - The last task is the gate: it runs every plan §6 proof and records the outputs
@@ -151,6 +152,10 @@ One commit per repo; no phase or PROGRESS entry of its own, since no behaviour c
   and commits. The full rule lives in the Working Agreement section of `CLAUDE.md`, and
   `tasks.md` records who runs each task. init must write that rule; generate-tasks adds
   it to `CLAUDE.md` if it is missing.
+- Commits go directly to the default branch, one per task, with a descriptive message;
+  a protected branch or a repo rule requiring pull requests wins. The full rule lives in
+  the Working Agreement; init and generate-tasks write it where it is missing, and an
+  existing branching rule in the repo is kept, not replaced.
 - Execution protocol: ONE task at a time; one atomic commit per task (`T<n>: <summary>`);
   ≤2 source files per task excluding tests/docs; the task's PROGRESS.md entry
   (`### T<n> — <title> (YYYY-MM-DD)` with Did / Verify / Deviations-gotchas /
