@@ -82,6 +82,30 @@ also type `/spec-workflow`.
 It is more process than a one-off script, a throwaway prototype or a small bug fix needs. For those, just ask
 the agent for the change.
 
+## Building a phase
+
+Once you have reviewed `tasks.md`, building is a separate step that you start. In Claude Code the usual way is
+[`/goal`](https://code.claude.com/docs/en/goal), which keeps Claude working turn after turn until a condition
+is met:
+
+```
+/goal read the specs/02-billing/* files, and fully complete all the tasks for phase 02
+```
+
+The specs are what make this work: the plan holds the decisions, the task list gives the order and the check for
+each task, and the last task is the gate, so "fully complete" has a definition.
+
+`/goal` decides whether the condition is met from what appears in the conversation; it does not open files or
+run commands itself. For a long phase, name the evidence you want to see:
+
+```
+/goal read the specs/02-billing/* files, and fully complete all the tasks for phase 02. Done when every
+task is committed and the gate entry in PROGRESS.md is shown with real output for every acceptance item
+```
+
+`/goal` does not change your permission mode, so use auto mode if you want the run to be unattended. To stay
+closer to the work, or in an agent without `/goal`, ask for one task at a time: "implement T2 of phase 02".
+
 ## Common questions
 
 **Will it overwrite my `CLAUDE.md`?**

@@ -12,6 +12,7 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 - `spec-workflow` docs: a Purpose section on the docs page, and a short version in the README, explaining what
   the workflow is for (a formal, scalable structure for building an application out incrementally) and when
   it is more process than the work needs.
+- `spec-workflow` docs: how to build a finished phase with Claude Code's `/goal`.
 
 ### Fixed
 

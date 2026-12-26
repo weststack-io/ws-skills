@@ -145,8 +145,12 @@ also type `/spec-workflow`. In a new project the operations run in this order:
 3. **generate-tasks.** Say: "Generate tasks.md for phase 01 from its plan." The skill writes a
    dependency-ordered task list (files touched, done-when criteria and the exact verify command for each
    task) and stops for your review before anything is implemented.
-4. **new-phase** for every later phase. Say: "Add a new spec phase called `<name>`." Then repeat steps 2
-   and 3.
+4. **Build the phase.** Once you are happy with the task list, start the work yourself. In Claude Code, use
+   [`/goal`](https://code.claude.com/docs/en/goal) to run the whole phase:
+   `/goal read the specs/01-<name>/* files, and fully complete all the tasks for phase 01`. See
+   [Building a phase](docs/spec-workflow.md#building-a-phase).
+5. **new-phase** for every later phase. Say: "Add a new spec phase called `<name>`." Then repeat steps 2
+   to 4.
 
 Set up with an older version of the skill? Say: "Migrate this repo to the current spec-workflow layout."
 The **migrate** operation moves the old `specs/README.md` and `feature_list.json` content to where it now
