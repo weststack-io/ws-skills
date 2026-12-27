@@ -32,7 +32,7 @@ else (manifests, docs, scripts, CI) is packaging that keeps the skills installab
   2. be listed in `.claude-plugin/plugin.json` under `skills`;
   3. have `agents/openai.yaml` with `interface.display_name` and `interface.short_description` (Codex);
   4. have a human-facing page at `docs/<name>.md`;
-  5. get a line in `CHANGELOG.md` under `Unreleased`.
+  5. get a line in `CHANGELOG.md`, under the version that releases it.
 - Template files (for example `skills/spec-workflow/templates/`) keep their `{{PLACEHOLDER}}` tokens. Never
   fill them in here; the skill fills them when it runs. `SKILL.md` bodies must not contain `{{...}}`
   outside code spans.
@@ -43,13 +43,14 @@ else (manifests, docs, scripts, CI) is packaging that keeps the skills installab
 
 ## Validation
 
-After touching anything under `skills/`, `.claude-plugin/`, `docs/` or the README, run all three from the
+After touching anything under `skills/`, `.claude-plugin/`, `docs/` or the README, run all four from the
 repo root and fix every finding before committing:
 
 ```bash
 node scripts/validate-skills.mjs --strict
 claude plugin validate . --strict
 claude plugin validate ./skills --strict
+scripts/check-version.sh   # after committing: compares HEAD with the last release tag
 ```
 
 `claude plugin validate .` runs in marketplace mode: it validates `marketplace.json`, follows `source: "./"` into
@@ -67,19 +68,26 @@ Always validate the repo checkout, not `~/.claude/skills`: the component scanner
 
 ## Releasing
 
-One commit, `Release x.y.z`, that:
+Merging is releasing. A pull request that changes anything under `skills/` or `.claude-plugin/` also raises
+the version, because an installed plugin only updates when its version changes. In that pull request, make a
+last commit, `Release x.y.z`, that:
 
 1. sets `version` in `.claude-plugin/plugin.json` and `plugins[0].version` in
    `.claude-plugin/marketplace.json` to the same value (the validator checks they match);
 2. moves the `Unreleased` items in `CHANGELOG.md` under `## [x.y.z] - YYYY-MM-DD` and updates the compare
-   links at the bottom;
-3. is tagged `vx.y.z` once it is on `main` (`claude plugin tag .` creates a `ws-skills--vx.y.z` tag after checking that
-   both manifests agree, if you prefer that convention).
+   links at the bottom. That section becomes the GitHub release notes.
 
-Pushing a `v*` tag runs the `Release` workflow: it validates the tagged commit, builds one ZIP per skill with
-`scripts/package-skills.sh`, creates the GitHub release if it does not exist yet and attaches the ZIPs.
-Those ZIPs are what Claude desktop and claude.ai users upload. To add ZIPs to an older release, run the
-workflow by hand (Actions > Release > Run workflow) with its tag.
+`scripts/check-version.sh` fails the pull request if the version was not raised. When it merges, the `Release`
+workflow validates the commit, builds one ZIP per skill with `scripts/package-skills.sh`, and publishes the
+GitHub release with its `vx.y.z` tag, notes and ZIPs. Do not create tags or releases by hand. Those ZIPs are
+what Claude desktop and claude.ai users upload.
+
+A pull request that touches only docs, scripts or CI does not need a new version, and merging it releases
+nothing. Its changelog lines, if any, wait under `Unreleased` for the next release.
+
+If another pull request releases your version number first, merge `main` into your branch and take the next
+one. If a release run fails, fix the cause and re-run it (Actions > Release). To rebuild the ZIPs of an older
+release, run the workflow by hand (Actions > Release > Run workflow) with its tag.
 
 Patch for wording fixes, minor for a new skill or a new operation in an existing skill, major for a change
 that breaks what a skill produces in a user's repo.
