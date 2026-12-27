@@ -1,35 +1,41 @@
 name: Release
 
-# Attaches one ZIP per skill to the GitHub release for a version tag, ready to upload in the Claude
-# desktop app or claude.ai (Plugins > Add > Upload plugin). Runs when a vX.Y.Z tag is pushed; run it by hand
-# with a tag to add ZIPs to a release that already exists.
+# Merging is releasing. On every push to main, this publishes a GitHub release for the version in
+# .claude-plugin/plugin.json, unless that version is already released. The release gets the version's
+# CHANGELOG.md section as notes and one ZIP per skill, ready to upload in the Claude desktop app or claude.ai
+# (Plugins > Add > Upload plugin). Creating the release also creates its vX.Y.Z tag.
 #
-# The tag is checked out at the workspace root and validated with its own validator, so an older tag is
-# held to the rules it shipped under. The packaging script comes from the commit this workflow runs from
-# (checked out to .release-tools/), because older tags predate scripts/package-skills.sh.
+# Tagging and packaging happen in this one run because a tag created with the workflow's own token does not
+# start another workflow.
+#
+# Run it by hand with a tag to rebuild the ZIPs of an existing release. The tag is checked out at the
+# workspace root and validated with its own validator, so an older tag is held to the rules it shipped under.
+# The release scripts come from the commit this workflow runs from (checked out to .release-tools/), because
+# older tags predate them.
 
 on:
   push:
-    tags: ["v*"]
+    branches: [main]
   workflow_dispatch:
     inputs:
       tag:
-        description: "Existing tag to package, for example v0.2.1"
+        description: "Existing tag to package again, for example v0.2.1"
         required: true
 
 permissions:
   contents: write
 
 jobs:
-  package:
+  release:
     runs-on: ubuntu-latest
     env:
-      TAG: ${{ inputs.tag || github.ref_name }}
+      INPUT_TAG: ${{ inputs.tag }}
       GH_TOKEN: ${{ github.token }}
     steps:
       - uses: actions/checkout@v7
         with:
-          ref: ${{ env.TAG }}
+          ref: ${{ inputs.tag && format('refs/tags/{0}', inputs.tag) || github.sha }}
+          fetch-depth: 0 # check-version.sh needs the release tags
 
       - uses: actions/checkout@v7
         with:
@@ -39,15 +45,42 @@ jobs:
         with:
           node-version: 22
 
+      - name: Check the version was raised if a skill changed
+        if: ${{ !inputs.tag }}
+        run: scripts/check-version.sh
+
+      - name: Decide what to release
+        id: plan
+        run: |
+          tag="${INPUT_TAG:-v$(node -p 'JSON.parse(fs.readFileSync(".claude-plugin/plugin.json", "utf8")).version')}"
+          if gh api "repos/$GITHUB_REPOSITORY/releases/tags/$tag" --silent 2>/dev/null; then exists=true; else exists=false; fi
+          if [ "$exists" = true ] && [ -z "$INPUT_TAG" ]; then
+            publish=false
+            echo "$tag is already released; nothing to publish." | tee -a "$GITHUB_STEP_SUMMARY"
+          else
+            publish=true
+          fi
+          printf '%s\n' "tag=$tag" "exists=$exists" "publish=$publish" >> "$GITHUB_OUTPUT"
+
       - name: Validate skills and packaging
+        if: steps.plan.outputs.publish == 'true'
         run: node scripts/validate-skills.mjs --strict
 
       - name: Build skill ZIPs
+        if: steps.plan.outputs.publish == 'true'
         run: bash .release-tools/scripts/package-skills.sh "$PWD/dist" "$PWD"
 
-      - name: Create the release if needed and attach the ZIPs
+      - name: Publish the release with its ZIPs
+        if: steps.plan.outputs.publish == 'true'
+        env:
+          TAG: ${{ steps.plan.outputs.tag }}
+          EXISTS: ${{ steps.plan.outputs.exists }}
         run: |
-          if ! gh release view "$TAG" >/dev/null 2>&1; then
-            gh release create "$TAG" --title "${TAG#v}" --notes "See CHANGELOG.md for what changed in ${TAG#v}."
+          if [ "$EXISTS" = true ]; then
+            gh release upload "$TAG" dist/*.zip --clobber
+          else
+            bash .release-tools/scripts/release-notes.sh "${TAG#v}" CHANGELOG.md > "$RUNNER_TEMP/notes.md"
+            gh release create "$TAG" dist/*.zip --target "$(git rev-parse HEAD)" --title "${TAG#v}" \
+              --notes-file "$RUNNER_TEMP/notes.md"
           fi
-          gh release upload "$TAG" dist/*.zip --clobber
+          echo "Released $TAG" >> "$GITHUB_STEP_SUMMARY"

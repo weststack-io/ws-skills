@@ -181,15 +181,16 @@ worked.
 skills/<name>/        one folder per skill: SKILL.md, agents/openai.yaml, plus any templates or scripts
 docs/<name>.md        human-facing page per skill
 .claude-plugin/       plugin.json (Claude Code plugin) and marketplace.json (this repo as a marketplace)
-scripts/              validate-skills.mjs, package-skills.sh, link-skills.ps1, link-skills.sh
+scripts/              validate-skills.mjs, check-version.sh, release-notes.sh, package-skills.sh,
+                      link-skills.ps1, link-skills.sh
 AGENTS.md             rules for maintainers and for agents editing this repo
 ```
 
 ## Contributing
 
 See [CONTRIBUTING.md](CONTRIBUTING.md). The short version: one skill per pull request, and run
-`node scripts/validate-skills.mjs --strict` plus the `claude plugin validate --strict` commands listed
-there before pushing.
+`node scripts/validate-skills.mjs --strict` plus the other checks listed there before pushing. A pull request
+that changes a skill also raises the version, and merging it publishes the release.
 
 ## License
 
