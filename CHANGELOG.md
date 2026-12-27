@@ -7,8 +7,13 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 
 ## [Unreleased]
 
+## [0.4.0] - 2026-12-27
+
 ### Added
 
+- `scripts/check-version.sh`: fails a pull request that changes a skill or a plugin manifest without raising
+  the version.
+- `scripts/release-notes.sh`: prints one version's changelog section, used as the GitHub release notes.
 - `spec-workflow` docs: a Purpose section on the docs page, and a short version in the README, explaining what
   the workflow is for (a formal, scalable structure for building an application out incrementally) and when
   it is more process than the work needs.
@@ -17,6 +22,8 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 
 ### Changed
 
+- Merging is releasing: when a merge to `main` raises the version, the `Release` workflow tags it and
+  publishes the GitHub release with its notes and ZIPs. Pushing a tag by hand no longer triggers a release.
 - `spec-workflow`: a fresh subagent per implementation task is now the default. The rule (self-contained
   brief, model tier per task, orchestrator reviews, re-verifies and commits) is written into the Working
   Agreement in `CLAUDE.md`, and `generate-tasks` assigns every task to a subagent, the orchestrator or the
@@ -112,7 +119,8 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
   directory for local development.
 - GitHub Actions `Validate` workflow running the validator and `claude plugin validate --strict`.
 
-[Unreleased]: https://github.com/weststack-io/ws-skills/compare/v0.3.0...HEAD
+[Unreleased]: https://github.com/weststack-io/ws-skills/compare/v0.4.0...HEAD
+[0.4.0]: https://github.com/weststack-io/ws-skills/compare/v0.3.0...v0.4.0
 [0.3.0]: https://github.com/weststack-io/ws-skills/compare/v0.2.1...v0.3.0
 [0.2.1]: https://github.com/weststack-io/ws-skills/compare/v0.2.0...v0.2.1
 [0.2.0]: https://github.com/weststack-io/ws-skills/compare/v0.1.0...v0.2.0
